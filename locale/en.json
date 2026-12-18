@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Agent radar",
+    "description": "Adds an Agent radar entry to the left sidebar with a live count of working agents. Open it to see every working main agent and subagent across all sessions, grouped by session, with the tool, command, or visible output they are handling now. Data stays on this machine and updates over a live connection."
+  }
+}

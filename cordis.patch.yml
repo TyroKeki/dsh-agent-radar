@@ -1,0 +1,3 @@
+- insert:
+    - id: agent-radar
+      name: '@local/dsh-agent-radar'

@@ -1,0 +1,59 @@
+{
+  "name": "@local/dsh-agent-radar",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Live cross-session view of working DSH agents and subagents.",
+  "license": "MIT",
+  "author": "TyroKeki",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/TyroKeki/dsh-agent-radar.git"
+  },
+  "homepage": "https://github.com/TyroKeki/dsh-agent-radar#readme",
+  "bugs": {
+    "url": "https://github.com/TyroKeki/dsh-agent-radar/issues"
+  },
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "activity.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "LICENSE",
+    "docs",
+    "tests"
+  ],
+  "engines": {
+    "dsh": ">=0.3.0-rc.2 <0.4.0-0"
+  },
+  "scripts": {
+    "test": "node tests/activity.test.mjs && node tests/host.test.mjs && node tests/client-smoke.mjs"
+  },
+  "dsh": {
+    "engines": {
+      "dsh": ">=0.3.0-rc.2 <0.4.0-0"
+    },
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-sidebar"
+      ]
+    }
+  }
+}
